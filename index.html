@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#17131f" />
+  <title>Pixel Party — Tiny games, big energy.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="noise"></div>
+  <header class="site-header">
+    <button class="brand" data-home aria-label="Go to homepage"><span class="brand-mark">P</span><span>PIXEL PARTY</span></button>
+    <div class="header-actions"><div class="points-wallet"><span>PARTY POINTS</span><b id="points-total">0</b></div><button class="shop-button">🛒 SHOP</button><button class="random-game">⚡ RANDOM GAME</button></div>
+  </header>
+
+  <main>
+    <section id="home" class="view active">
+      <div class="hero">
+        <div><p class="eyebrow">FEATURED GAME</p><h1>Stack it.<br><em>Clear it.</em></h1><p class="hero-copy">The block-stacking classic is here. How long can you keep the board clear?</p><button class="hero-play" data-game="tetris">▶ PLAY TETRIS</button></div>
+        <div class="hero-blocks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+
+      <div class="section-heading"><h2>Popular Games</h2><span>PLAY SOMETHING AWESOME</span></div>
+      <div class="game-grid">
+        <article class="game-card purple" data-game="tetris" tabindex="0">
+          <div class="card-top"><span class="number">01</span><span class="tag">FEATURED</span></div>
+          <div class="art tetris-art"><i></i><i></i><i></i><i></i><b></b><b></b><b></b></div>
+          <div class="card-info"><div><h3>Tetris</h3><p>Stack blocks. Clear lines.</p></div><button aria-label="Play Tetris">▶</button></div>
+        </article>
+        <article class="game-card coral" data-game="snake" tabindex="0">
+          <div class="card-top"><span class="number">02</span><span class="tag">CLASSIC</span></div>
+          <div class="art snake-art"><i></i><i></i><i></i><i></i><i></i><b></b></div>
+          <div class="card-info"><div><h3>Snake</h3><p>Eat, grow, don't bonk.</p></div><button aria-label="Play Snake">▶</button></div>
+        </article>
+        <article class="game-card blue" data-game="breakout" tabindex="0">
+          <div class="card-top"><span class="number">03</span><span class="tag">FAST</span></div>
+          <div class="art breakout-art"><div><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><b></b><span></span></div>
+          <div class="card-info"><div><h3>Block Breaker</h3><p>Break the wall. Keep the ball.</p></div><button aria-label="Play Block Breaker">▶</button></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="game" class="view game-view">
+      <button class="back" data-home>← BACK TO GAMES</button>
+      <div class="game-shell">
+        <div class="game-meta"><div><p id="game-kicker">GAME 01</p><h2 id="game-title">Snake Snack</h2></div><div class="score-box"><span id="score-label">SCORE</span><b id="score">000</b></div></div>
+        <div class="game-stage" id="game-stage"></div>
+        <div class="game-controls" id="game-controls"></div>
+      </div>
+    </section>
+    <section id="shop" class="view shop-view">
+      <button class="back" data-home>← BACK TO GAMES</button>
+      <div class="shop-heading"><p>PIXEL PARTY STORE</p><h1>Revive Shop</h1><span>Get another chance when a run goes wrong. Each revive works in one game.</span></div>
+      <div class="shop-grid">
+        <article><div class="shop-icon">🐍</div><h2>Snake Revive</h2><p>Continue your run after you bonk.</p><b>10 POINTS</b><button data-buy-revive="snake">BUY REVIVE</button><small>OWNED: <span data-revive-count="snake">0</span></small></article>
+        <article><div class="shop-icon">🧱</div><h2>Tetris Revive</h2><p>Clear the danger zone and keep stacking.</p><b>10 POINTS</b><button data-buy-revive="tetris">BUY REVIVE</button><small>OWNED: <span data-revive-count="tetris">0</span></small></article>
+        <article><div class="shop-icon">⚡</div><h2>Breaker Revive</h2><p>Bring the ball back after a miss.</p><b>10 POINTS</b><button data-buy-revive="breakout">BUY REVIVE</button><small>OWNED: <span data-revive-count="breakout">0</span></small></article>
+      </div>
+      <p class="shop-message" id="shop-message" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <footer><span>© 2026 PIXEL PARTY</span><span>MADE FOR BUTTON MASHERS</span></footer>
+  <script src="app.js"></script>
+</body>
+</html>
